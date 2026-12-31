@@ -92,9 +92,9 @@ where
                     .map_err(|_| anyhow::anyhow!("--recent-days must be a non-negative integer"))?;
             }
             "--root" => {
-                let path = arguments.next().ok_or_else(|| {
-                    anyhow::anyhow!("--root requires a directory path")
-                })?;
+                let path = arguments
+                    .next()
+                    .ok_or_else(|| anyhow::anyhow!("--root requires a directory path"))?;
                 if path.trim().is_empty() {
                     bail!("--root requires a non-empty directory path");
                 }
